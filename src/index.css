@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lv-primary: #2A7CED;
+  --color-lv-primary-hover: #1766CC;
+  --color-lv-primary-subtle: #EAF2FF;
+  --color-lv-bg: #F5F5F7;
+  --color-lv-surface: #FFFFFF;
+  --color-lv-ink: #172033;
+  --color-lv-muted: #697386;
+  --color-lv-border: #E5E7EB;
+  --color-lv-success: #159B67;
+  --color-lv-warning: #D99118;
+  --color-lv-danger: #DC4545;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-lv-bg);
+    color: var(--color-lv-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, [role="button"], a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2A7CED;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes lv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lv-slide-up {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes apple-popover-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lv-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-lv-fade {
+  animation: lv-fade-in 170ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-lv-modal {
+  animation: lv-slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-apple-popover {
+  animation: apple-popover-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+
+.animate-lv-drawer {
+  animation: lv-drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lv-fade,
+  .animate-lv-modal,
+  .animate-apple-popover,
+  .animate-lv-drawer {
+    animation: none !important;
+  }
+}
+
+.lv-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.lv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lv-scroll::-webkit-scrollbar-thumb {
+  background: #D5DCE6;
+  border-radius: 999px;
+}
+.lv-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8C2D1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean printable Warranty Pass stylesheet */
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .lv-no-print {
+    display: none !important;
+  }
+  .lv-print-sheet {
+    position: static !important;
+    inset: auto !important;
+    box-shadow: none !important;
+    border: 1px solid #D5DCE6 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+  .lv-print-backdrop {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+}
